@@ -87,6 +87,14 @@ This is an old picture from the game. We have since fixed it. Our pictures were 
 - **Private and offline.** No accounts, ads, tracking or outside requests. After one visit, it works without a connection.
 - **Sources included.** The field guide lists the studies, and what the game simplifies.
 
+## Make your own version
+
+Fork it, change it, and play your own copy at your own web address. It works in the browser, with nothing to install. The pink ocean below is one changed line.
+
+<a href="docs/make-your-own.md"><img src="docs/media/make-your-own.webp" width="860" alt="The first era twice. On the left the original blue ocean. On the right the same scene with a pink and orange ocean."></a>
+
+**[Follow the five-step guide](docs/make-your-own.md)**, with five changes to try and ideas for a class.
+
 ## Help build it
 
 You don't need to write code, and small changes are welcome.
@@ -96,7 +104,7 @@ You don't need to write code, and small changes are welcome.
 | a **developer** | pick a [good first issue](https://github.com/kroy3/primordial-app/labels/good%20first%20issue). Several need fewer than 10 lines |
 | a **biologist** | [check an era against its paper](https://github.com/kroy3/primordial-app/issues/6), or [correct the science](https://github.com/kroy3/primordial-app/issues/new?template=science.yml) |
 | an **artist** | [redraw a picture more accurately](https://github.com/kroy3/primordial-app/issues/new?template=idea.yml). In the game, each one lists what it gets wrong |
-| a **teacher** | [tell us what your class needs](https://github.com/kroy3/primordial-app/issues/new?template=idea.yml) |
+| a **teacher** | [have each student make their own version](docs/make-your-own.md), or [tell us what your class needs](https://github.com/kroy3/primordial-app/issues/new?template=idea.yml) |
 | a **writer** | [make a sentence clearer](https://github.com/kroy3/primordial-app/issues/7) for a 9-year-old |
 | a **player** | [report what confused you](https://github.com/kroy3/primordial-app/issues/new?template=bug.yml), especially on Safari or a phone |
 
