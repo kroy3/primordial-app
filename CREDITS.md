@@ -11,4 +11,4 @@ The code is under the MIT license (`LICENSE`). The game text, figures, badges, i
 
 ## Pictures
 
-The figures and badges in `Primordial/Web/assets/images/` were made with an AI image generator and supplied by the project owner. Known mistakes in each figure are listed in `FIGS` in `js/content.js` and shown in the game.
+The figures and badges in `Primordial/Web/assets/images/` were made with an AI image generator and supplied by the project owner. The transduction figure was later retouched to remove mitochondria and other compartments that bacteria don't have; the first version is kept in `docs/media/find-the-mistake.jpg` for the puzzle in the README. Known mistakes in each figure are listed in `FIGS` in `js/content.js` and shown in the game.
