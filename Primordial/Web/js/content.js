@@ -198,7 +198,7 @@ const FIGS = {
         35,
         42.7,
         'Phage DNA',
-        'On its way in. An enzyme called integrase will join it to the chromosome.',
+        'On its way in. It closes into a ring first. Then an enzyme called integrase joins it to the chromosome.',
       ],
       [
         46.5,
@@ -214,7 +214,7 @@ const FIGS = {
         'Two membranes with a wall between them. Everything gets in or out through here.',
       ],
     ],
-    off: 'This phage has legs like T4, a phage that never hides. Lambda, which does, looks different. And the violet part is far too long: a lambda prophage is about 1% of the chromosome.',
+    off: 'The phage DNA joins the chromosome while it is still coming in. The DNA of lambda, a phage that really hides like this, closes into a ring first. Lambda also looks different, and its DNA is only about 1% of the chromosome.',
   },
   crispr: {
     file: 'era4_crispr_arms_race.jpg',
@@ -229,7 +229,12 @@ const FIGS = {
         'CRISPR protein with a guide',
         'The orange strand is a copy of an old phage snippet. The protein compares it with any DNA it meets.',
       ],
-      [72, 64.4, 'Match found', 'The snippet fits, so the protein cuts the phage DNA.'],
+      [
+        72,
+        64.4,
+        'Match found',
+        'The snippet fits, so the protein cuts the phage DNA, drawn in violet here.',
+      ],
       [
         52.5,
         49.3,
@@ -238,7 +243,7 @@ const FIGS = {
       ],
       [14.5, 56.9, 'Receptor', 'Other phages are still looking for a way in.'],
     ],
-    off: 'The arrows and the glow are there to explain, not to show what it looks like. Real anti-CRISPR proteins are much smaller than the cutters they jam, and the cell is packed far more tightly.',
+    off: 'The phages inject half a DNA ladder here. Real ones like these inject the whole ladder, both strands. The arrows and the glow are only there to explain. Real anti-CRISPR proteins are much smaller than the cutters they jam, and the cell is packed far more tightly.',
   },
   transduction: {
     file: 'era5_transduction.jpg',
@@ -292,12 +297,17 @@ const FIGS = {
         'A few minutes ago this was a living cell. Now it is a used-up phage factory.',
       ],
       [58, 21.3, 'New phages', 'Each one can infect a new host.'],
-      [59.5, 37.3, 'Host DNA', 'Scraps like this sometimes end up in a phage by mistake.'],
+      [
+        59.5,
+        37.3,
+        'Host DNA',
+        'Scraps of the broken chromosome. A phage can pick one up by mistake, but only earlier, while it is packed inside the cell.',
+      ],
       [
         14.5,
         11.6,
         'The next hosts',
-        'When most of them are infected, a phage that bursts has nowhere left to go.',
+        'When most of them are infected, a phage that bursts its host has nowhere left to go.',
       ],
     ],
     off: 'It is not an explosion with a flash. The cell swells and leaks open. And one T4 burst often releases 100 phages or more.',
@@ -326,17 +336,17 @@ const FIGS = {
         91.5,
         20.4,
         'Channel',
-        'Fluid flows through here, so researchers can watch the fight under a microscope.',
+        'Fluid flows through here, so researchers can watch the fight under a microscope. A real one is many times wider.',
       ],
     ],
-    off: 'A real channel is many times wider than a bacterium, and the enzymes are far too small to see. In a real biofilm the slime would bury the cells.',
+    off: 'Some phages float outside the channel, and the enzymes sit on the bacterium instead of the slime. Real enzymes are far too small to see, and real slime would bury the cells. The phage in the real test, T7, has a short stub, not a long tail with legs.',
   },
   tree: {
     file: 'evolution_tree_console.jpg',
     name: 'The research station',
-    alt: 'A lab bench with a glass screen that shows a branching tree of phages in eight eras and seven badges.',
+    alt: 'A lab bench with a glass screen that shows a branching tree of phages and bacteria in eight eras and seven badges.',
     spots: [
-      [18.6, 46.2, 'Common ancestor', 'Every branch on the screen leads back to this one.'],
+      [18.6, 46.2, 'Common ancestor', 'The phages on this screen all lead back to this one.'],
       [28, 46.8, 'Branch point', 'One family splits. From here on, each side changes on its own.'],
       [
         63.5,
@@ -358,7 +368,7 @@ const FIGS = {
         'Good for bacteria. A phage is too small for it and needs an electron microscope.',
       ],
     ],
-    off: 'Real family trees keep branching, and most branches end. Nothing climbs toward a top. The word on the button means nothing: the image generator made it up.',
+    off: 'Some arrows turn phages into bacteria and back. That never happens. Real family trees also keep branching, most branches end, and nothing climbs toward a top. The word on the button means nothing: the image generator made it up.',
   },
 };
 const OPT_ICON = {
@@ -744,11 +754,11 @@ const CASE = {
     title: 'Cut through or mix it up?',
     name: 'Match the tool to the problem',
     concept:
-      'Bacteria can hide in slime, a <b>biofilm</b> that keeps drugs and phages out. Engineers can give a phage an extra gene for a <b>slime-cutting enzyme</b> (a depolymerase), and watch it work in tiny channels on a chip.',
+      'Bacteria can hide in slime, a <b>biofilm</b> that keeps drugs and phages out. Engineers can give a phage an extra gene for a <b>slime-cutting enzyme</b> (a depolymerase). The first test grew the slime on small plastic pegs.',
     found:
-      'A phage with a slime-cutting gene left about 100 times fewer bacteria than the same phage without it. Against escape by mutation, a mix of three phages worked better than any single one.',
+      'A phage with a slime-cutting gene left about 100 times fewer bacteria than the same phage without it. A later study saw a gain on young slime but none on old slime. Against escape by mutation, a mix of three phages worked better than any single one.',
     link: 'Engineers move genes on purpose. Nature did it first, when genes from soil microbes ended up in land plants.',
-    src: 'Lu and Collins, 2007; Gu and others, 2012',
+    src: 'Lu and Collins, 2007; Schmerer and others, 2014; Gu and others, 2012',
     brief:
       'Engineers can put a gene where they want it. Nature needs a crowd and some luck. How big should your crowd of carriers be?',
     recall:
@@ -756,7 +766,7 @@ const CASE = {
     v: [
       {
         setup:
-          'The bacteria on this chip sit in a thick layer of <b>slime</b>. Ordinary phages do only part of the job.',
+          'These bacteria sit in a young layer of <b>slime</b>. Ordinary phages do only part of the job.',
         q: 'What should you build?',
         opts: [
           ['Deploy biofilm depolymerase', 1, '', 'Give the phage a slime-cutting gene'],
@@ -786,7 +796,7 @@ const CASE = {
     chart: {
       t: 'Bacteria left in the slime, out of 100,000',
       max: 1e5,
-      note: 'Rounded from the 2007 paper',
+      note: 'Rounded. 2007 paper, young slime',
       bars: [
         ['Plain phage', 300, 0],
         ['With slime cutter', 3, 0],
@@ -1612,6 +1622,7 @@ const SOURCES = [
   'Berngruber T. et al. (2013) Evolution of virulence in emerging epidemics. PLoS Pathog 9:e1003209. doi:10.1371/journal.ppat.1003209',
   'Bono L. et al. (2013) Competition and the origins of novelty: experimental evolution of niche-width expansion in a virus. Biol Lett 9:20120616. doi:10.1098/rsbl.2012.0616',
   'Johnston C. et al. (2014) Bacterial transformation: distribution, shared mechanisms and divergent control. Nature Reviews Microbiology 12:181. doi:10.1038/nrmicro3199',
+  'Schmerer M. et al. (2014) Challenges in predicting the evolutionary maintenance of a phage transgene. J Biol Eng 8:21. doi:10.1186/1754-1611-8-21',
   'Haaber J. et al. (2016) Bacterial viruses enable their host to acquire antibiotic resistance genes from neighbouring cells. Nat Commun 7:13333. doi:10.1038/ncomms13333',
   'van Houte S. et al. (2016) The diversity-generating benefits of a prokaryotic adaptive immune system. Nature 532:385. doi:10.1038/nature17436',
   'Meyer J. et al. (2016) Ecological speciation of bacteriophage lambda in allopatry and sympatry. Science 354:1301. doi:10.1126/science.aai8446',
