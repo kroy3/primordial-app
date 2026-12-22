@@ -66,7 +66,7 @@ That is one of eight dilemmas. After each one, you use what you learned to guide
 
 One thing in this picture can't exist inside a bacterium. Can you spot it?
 
-<img src="Primordial/Web/assets/images/era5_transduction.jpg" width="860" alt="Two bacteria in cutaway view. One bursts and releases phages. A phage injects DNA into the other, which has several objects floating inside it.">
+<img src="docs/media/find-the-mistake.jpg" width="860" alt="Two bacteria in cutaway view. One bursts and releases phages. A phage injects DNA into the other, which has several objects floating inside it.">
 
 <details>
 <summary><b>Show the answer</b></summary>
@@ -75,7 +75,7 @@ One thing in this picture can't exist inside a bacterium. Can you spot it?
 
 **The mitochondria**, the orange beans with folds inside. Bacteria don't have them. A mitochondrion *is* a former bacterium, one that moved into a bigger cell long ago. That is the story of era five.
 
-The pictures were made with an AI image generator, and they contain errors like this. We didn't hide them. In the game, every picture ends with a page called "What this picture gets wrong". You can also [draw us a better one](https://github.com/kroy3/primordial-app/issues/8).
+This is an old picture from the game. We have since fixed it. Our pictures were made with an AI image generator, and they still contain smaller errors. We don't hide them: in the game, every picture ends with a page called "What this picture gets wrong". Found one we missed? [Tell us](https://github.com/kroy3/primordial-app/issues/new?template=science.yml).
 
 </details>
 
@@ -95,7 +95,7 @@ You don't need to write code, and small changes are welcome.
 |---|---|
 | a **developer** | pick a [good first issue](https://github.com/kroy3/primordial-app/labels/good%20first%20issue). Several need fewer than 10 lines |
 | a **biologist** | [check an era against its paper](https://github.com/kroy3/primordial-app/issues/6), or [correct the science](https://github.com/kroy3/primordial-app/issues/new?template=science.yml) |
-| an **artist** | [replace a picture that has a mistake](https://github.com/kroy3/primordial-app/issues/8) |
+| an **artist** | [redraw a picture more accurately](https://github.com/kroy3/primordial-app/issues/new?template=idea.yml). In the game, each one lists what it gets wrong |
 | a **teacher** | [tell us what your class needs](https://github.com/kroy3/primordial-app/issues/new?template=idea.yml) |
 | a **writer** | [make a sentence clearer](https://github.com/kroy3/primordial-app/issues/7) for a 9-year-old |
 | a **player** | [report what confused you](https://github.com/kroy3/primordial-app/issues/new?template=bug.yml), especially on Safari or a phone |
