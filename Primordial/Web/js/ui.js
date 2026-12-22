@@ -1742,7 +1742,11 @@
   // Home-screen install and offline play on the web version
   if (!inApp && location.protocol === 'https:' && 'serviceWorker' in navigator)
     window.addEventListener('load', () =>
-      navigator.serviceWorker.register('sw.js').catch(() => {}),
+      navigator.serviceWorker
+        .register('sw.js')
+        .then(() => navigator.serviceWorker.ready)
+        .then((r) => r.active.postMessage('fill'))
+        .catch(() => {}),
     );
   window.PRIMORDIAL = {
     get S() {

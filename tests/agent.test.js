@@ -202,7 +202,7 @@ test('figures: every file exists, is cached offline, has labels inside the pictu
     if (f !== './')
       assert.ok(
         fs.existsSync(path.join(web, f)),
-        f + ' is in sw.js but missing, which would break the whole offline install',
+        f + ' is in sw.js but missing, which would break offline play',
       );
   for (const f of fs.readdirSync(path.join(web, C.IMG)))
     assert.ok(cached.includes(C.IMG + f), f + ' is not cached');
@@ -214,6 +214,44 @@ test('figures: every file exists, is cached offline, has labels inside the pictu
       assert.ok(x > 2 && x < 98 && y > 2 && y < 98 && t && d, k + t);
   }
   for (let i = 1; i <= A.RANKS.length; i++) assert.ok(cached.includes(`${C.IMG}badge_${i}.png`));
+});
+test('one failed download does not stop the game from being saved for offline play', async () => {
+  const load = (down) => {
+    const on = {},
+      saved = new Set(),
+      cache = {
+        match: async (f) => (saved.has(f) ? {} : undefined),
+        add: async (f) => {
+          if (down[f]-- > 0) throw new Error('no connection');
+          saved.add(f);
+        },
+      };
+    const lists = vm.runInNewContext(read('sw.js') + ';({CORE,EXTRA,FILES})', {
+      self: { addEventListener: (k, f) => (on[k] = f), skipWaiting() {} },
+      caches: { open: async () => cache },
+      setTimeout: (f) => setImmediate(f),
+    });
+    const send = (k, data) => new Promise((ok) => on[k]({ data, waitUntil: ok }));
+    return { ...lists, saved, down, send };
+  };
+  const pic = C.IMG + 'badge_4.png';
+  // a picture that never arrives: the game is saved, and the next visit fetches the picture
+  const a = load({ [pic]: 99 });
+  await a.send('install');
+  for (const f of a.CORE) assert.ok(a.saved.has(f), f);
+  await a.send('message', 'fill');
+  assert.equal(a.saved.size, a.FILES.length - 1);
+  a.down[pic] = 0;
+  await a.send('message', 'fill');
+  assert.ok(a.saved.has(pic));
+  // a script that fails once is tried again; one that never arrives stops the install
+  const b = load({ 'js/ui.js': 1 });
+  await b.send('install');
+  assert.ok(b.saved.has('js/ui.js'));
+  await assert.rejects(load({ 'js/ui.js': 99 }).send('install'));
+  // everything the page needs to start is on the must-have list
+  for (const [, f] of read('index.html').matchAll(/<script src="([^"]+)"/g))
+    assert.ok(a.CORE.includes(f), f + ' must be in CORE');
 });
 test('nothing in the game calls out to the network, and every script is cached for offline play', () => {
   const html = read('index.html'),
