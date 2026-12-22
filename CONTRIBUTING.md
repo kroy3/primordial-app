@@ -28,7 +28,7 @@ All paths are inside `Primordial/Web/`.
 
 **Replace a picture.** Put it in `assets/images/`, then update `FIGS` in `js/content.js`, including the labels and what the picture gets wrong. Say who made it and under which license.
 
-**Add a file.** List it in `sw.js`. A listed file that doesn't exist breaks offline play.
+**Add a file.** List it in `sw.js`, under `CORE` if the game can't start without it and under `EXTRA` if it can. A listed file that doesn't exist breaks offline play.
 
 ## Ground rules
 
