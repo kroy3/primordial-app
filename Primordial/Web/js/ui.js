@@ -1680,9 +1680,10 @@
     words: [
       'Words',
       () =>
-        GLOSSARY.map(
-          ([a, b]) => `<div class="entry"><div><h3>${a}</h3><p>${b}</p></div></div>`,
-        ).join(''),
+        GLOSSARY.slice()
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([a, b]) => `<div class="entry"><div><h3>${a}</h3><p>${b}</p></div></div>`)
+          .join(''),
     ],
     honest: [
       'Game or real?',
