@@ -329,3 +329,25 @@ test('relative documentation links exist', () => {
     }
   }
 });
+
+test('local links on published help pages exist', () => {
+  const docs = path.join(__dirname, '../docs');
+  const site = new URL('https://kroy3.github.io/primordial-app/');
+  const pages = ['support.html', 'privacy.html', '404.html'];
+  for (const page of pages) {
+    const html = fs.readFileSync(path.join(docs, page), 'utf8');
+    for (const [, link] of html.matchAll(/\b(?:href|src)\s*=\s*["']([^"']*)["']/gi)) {
+      const url = new URL(link, new URL(page, site));
+      if (url.origin !== site.origin) continue;
+      const message = page + ' links to a missing file: ' + link;
+      assert.ok(url.pathname.startsWith(site.pathname), message);
+      const file = decodeURIComponent(url.pathname.slice(site.pathname.length)) || 'index.html';
+      assert.ok(
+        fs
+          .statSync(path.join(pages.includes(file) ? docs : web, file), { throwIfNoEntry: false })
+          ?.isFile(),
+        message,
+      );
+    }
+  }
+});
