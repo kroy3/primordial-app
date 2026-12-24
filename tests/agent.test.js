@@ -290,6 +290,18 @@ test('every [icon] in the story text exists', () => {
   assert.deepStrictEqual([...new Set(wrong)], [], 'unknown icon names');
 });
 
+test('app icons exist and match the sizes in the manifest', () => {
+  const { icons } = JSON.parse(read('manifest.webmanifest'));
+  assert.ok(icons.length > 0);
+  for (const { src, sizes } of icons) {
+    const file = path.join(web, src);
+    assert.ok(fs.existsSync(file), src + ' is missing');
+    const png = fs.readFileSync(file);
+    const actual = `${png.readUInt32BE(16)}x${png.readUInt32BE(20)}`;
+    assert.equal(actual, sizes, `${src} is ${actual}, but the manifest says ${sizes}`);
+  }
+});
+
 test('every game file is saved for offline play', () => {
   const cached = vm.runInNewContext(read('sw.js') + ';FILES', { self: { addEventListener() {} } }),
     notNeeded = [
