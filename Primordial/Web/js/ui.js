@@ -373,7 +373,7 @@
         {
           head: '',
           pic: n + 'open',
-          html: `<div class="opening"><small>Chapter ${i + 1} of ${CH.length}, ${c.era.charAt(0).toLowerCase() + c.era.slice(1)}</small><h2 class="logo" data-t="${c.title}">${c.title}</h2><p>${q.sub}</p></div>`,
+          html: `<div class="opening"><small>Chapter ${i + 1} of ${CH.length}, ${c.era.charAt(0).toLowerCase() + c.era.slice(1)}</small><h2 class="logo" data-word="${c.title}">${c.title}</h2><p>${q.sub}</p></div>`,
           go: 'Listen in',
         },
         ...q.lines.map((line, k) => ({
@@ -1090,18 +1090,8 @@
       D.talk.guided = 1;
       guideMe();
     }
-    D.reach = Math.max(D.reach, mode.type === 'story' ? i : 0);
-    if (mode.type === 'story')
-      D.run = {
-        ch: i,
-        traits: mode.traits,
-        ribbon: mode.ribbon,
-        score: mode.score,
-        stars: mode.stars,
-        diff: mode.diff,
-        lab: mode.lab,
-      };
-    save();
+    if (mode.type === 'story') saveRun(i);
+    else save();
     $('title').classList.add('hidden');
     document.body.classList.remove('at-title', 'in-lab');
     renderTL();
@@ -1175,7 +1165,7 @@
         pic: q.pic || '',
         go: q.go,
         html: q.title
-          ? `<div class="opening"><small>${q.small}</small><h2 class="logo" data-t="${q.title}">${q.title}</h2><p>${q.text}</p></div>`
+          ? `<div class="opening"><small>${q.small}</small><h2 class="logo" data-word="${q.title}">${q.title}</h2><p>${q.text}</p></div>`
           : `<div class="tell">${q.genes ? dna(q.genes) : ''}<p>${q.text}</p></div>`,
         run() {
           if (!q.act || q.act === 'meet') return;
@@ -1417,6 +1407,7 @@
     mode.ribbon = [...ribbon(), ci];
     mode.score = (mode.score || 0) + r.score;
     mode.stars = [...(mode.stars || []), r.stars];
+    if (mode.type === 'story') saveRun(Math.min(ci + 1, CH.length - 1), ci); // the win counts even if the player leaves now
     popGene = ci;
     renderTL();
     if (c.key === 'swap') award('luca');
@@ -1442,10 +1433,7 @@
     for (let i = 0; i < r.stars; i++) setTimeout(() => SND.sfx('star', i), 1500 + i * 300);
     on('rp', () => report(() => eraWinAgain()));
     const next = () => {
-      if (mode.type === 'story' && rookie) {
-        saveNext();
-        D.lab.found[c.key] ? cliffhanger(ci, branch) : experiment(ci);
-      } else if (mode.type === 'story') cliffhanger(ci, last ? plan : branch);
+      if (mode.type === 'story') afterWin();
       else if (mode.type === 'daily') last ? dailyEnd() : begin(mode.plan.eras[mode.ribbon.length]);
       else {
         title();
@@ -1460,18 +1448,26 @@
       on('nx', next);
     }
   }
-  // Whoever stops here carries on with the next chapter.
-  function saveNext() {
+  // Where Continue leads: to chapter ch, or first to what is still open after winning chapter `after`.
+  function saveRun(ch, after) {
     D.run = {
-      ch: ci + 1,
+      ch,
+      after,
       traits: mode.traits,
       ribbon: mode.ribbon,
       score: mode.score,
       stars: mode.stars,
       diff: mode.diff,
+      lab: mode.lab,
     };
-    D.reach = Math.max(D.reach, ci + 1);
+    D.reach = Math.max(D.reach, ch);
     save();
+  }
+  // After the win card: the experiment if the first game went ahead of it, the cliffhanger, then the branch.
+  function afterWin() {
+    const early = !D.lab.found[CH[ci].key] && !(mode.lab && mode.lab.ch === ci);
+    if (ci === 0 && early) experiment(ci);
+    else cliffhanger(ci, ci === CH.length - 1 ? plan : branch);
   }
   // Between chapters the family splits, and you follow one branch.
   function branch() {
@@ -1479,7 +1475,6 @@
     const next = ci + 1,
       bonus = !!(mode.lab && mode.lab.ch === ci && mode.lab.ok),
       offer = ENG.traitOffer(mode.traits, Math.random, bonus ? 4 : 3);
-    if (mode.type === 'story') saveNext();
     show(
       `<div class="hero" style="background:#24597d">${iconSVG('lineage', 48, '#fff')}</div><h2>Your family splits up</h2><p>Over millions of years, different branches became good at different things. <b>Which branch do you follow?</b></p>${bonus ? '<p class="sub">Your supported hypothesis earned you a fourth choice.</p>' : ''}<div class="choices">${offer
         .map((k) => {
@@ -1493,6 +1488,7 @@
         (b.onclick = () => {
           SND.sfx('shelter');
           mode.traits = [...mode.traits, b.dataset.t];
+          saveRun(next);
           begin(next);
         }),
     );
@@ -2200,7 +2196,7 @@
     const r = D.run;
     $('title').classList.remove('hidden');
     $('title').innerHTML =
-      `<header><h1 class="logo" data-t="Primordial">Primordial</h1><p class="tag">Guide a family of cells through 4 billion years of evolution.</p></header><nav class="menu">${r ? `<button class="ok" id="tc">Continue<small>${CH[r.ch].title}, ${DIFF[r.diff].name}</small></button>` : ''}
+      `<header><h1 class="logo" data-word="Primordial">Primordial</h1><p class="tag">Guide a family of cells through 4 billion years of evolution.</p></header><nav class="menu">${r ? `<button class="ok" id="tc">Continue<small>${CH[r.ch].title}, ${DIFF[r.diff].name}</small></button>` : ''}
    <button class="${r ? 'tile' : 'ok'}" id="tn">${r ? iconSVG('play', 22, '#fff') + 'New story' : 'Play<small>No biology needed</small>'}</button><button class="tile" id="td">${iconSVG('cal', 22, '#fff')}Daily</button><button class="tile" id="te">${iconSVG('lineage', 22, '#fff')}Chapters</button><button class="tile" id="tg">${iconSVG('book', 22, '#fff')}Field guide</button><button class="tile" id="tt">${D.rank ? emblem(D.rank - 1, 24) : iconSVG('trophy', 22, '#fff')}Credentials</button><button class="tile" id="ts">${iconSVG('sound', 22, '#fff')}Settings</button>${r ? '' : `<button class="tile" id="tf">${iconSVG('target', 22, '#fff')}Difficulty</button>`}${inApp ? '' : '<button class="quiet" id="tj">Free and open source. Help build it</button>'}</nav>`;
     on('tc', () => {
       mode = {
@@ -2213,7 +2209,9 @@
         lab: r.lab,
       };
       losses = 0;
-      begin(r.ch);
+      if (r.after == null) return begin(r.ch);
+      ci = r.after;
+      afterWin();
     });
     on('tn', () => (r ? chooseDiff() : newStory()));
     on('tf', chooseDiff);
