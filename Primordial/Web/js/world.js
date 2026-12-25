@@ -28,6 +28,7 @@ const W = (function () {
     resting = false, // a picture hides the scene completely
     lvlNow = 0,
     titleMode = false,
+    storyMode = false, // the opening story: a few cells up close, words below
     labMode = false,
     labRig = null,
     cast = null,
@@ -409,9 +410,9 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
         ? (2 * Math.atan(Math.tan((HFOV * Math.PI) / 360) / aspect) * 180) / Math.PI
         : 44;
     // shift and widen the picture so the action sits between the top and bottom panels
-    const topH = titleMode ? h * 0.3 : $('top').offsetHeight,
-      side = $('bottom').offsetTop <= 0 && !titleMode,
-      botH = titleMode ? h * 0.3 : side ? 0 : $('bottom').offsetHeight;
+    const topH = titleMode ? h * 0.3 : storyMode ? h * 0.06 : $('top').offsetHeight,
+      side = $('bottom').offsetTop <= 0 && !titleMode && !storyMode,
+      botH = titleMode ? h * 0.3 : storyMode ? h * 0.52 : side ? 0 : $('bottom').offsetHeight;
     // in the lab the card sits low (or to the right on wide screens) and the phage gets the rest
     if (labMode) {
       const wide = w > h;
@@ -1340,6 +1341,7 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
     S = { ch: 0, gen: 0, cells: [], hosts: [] };
     eraToken++;
     titleMode = true;
+    storyMode = false;
     labMode = true;
     cast = null;
     backdrop(-1);
@@ -1416,6 +1418,7 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
     S = state;
     eraToken++;
     titleMode = !!o.title;
+    storyMode = !!o.story;
     labMode = false;
     labRig = null;
     cast = null;
@@ -1481,6 +1484,16 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
       actorGroup.add(predator);
     }
     sync(null);
+    if (storyMode) {
+      zoom(o.view, true);
+      for (const sp of sprites.values()) sp.obj.position.copy(CAM.target);
+    }
+  }
+  // the opening story moves back as the colony grows, and the cells stay in view
+  function zoom(k, now) {
+    CAM.tZoom = k;
+    if (now) CAM.zoom = calm ? k : k * 1.5;
+    BOUNDS = { x: [-4.4 * k, 4.4 * k], y: [3.7 - 2.6 * k, 3.7 + 2.6 * k], z: [-1.6 * k, 1.6 * k] };
   }
   // no two cells look quite the same, and the same cell always looks the same
   function bornCell(key, id) {
@@ -2054,8 +2067,7 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
       );
     }
     if (star.tag && !S.cells.length) star.tag.visible = false;
-    renderer.render(scene, camera);
-    // drop the resolution on devices that cannot keep up
+    // drop the resolution on devices that cannot keep up. This empties the canvas, so it comes before drawing
     if (dt < 100) {
       frames++;
       slow += dt;
@@ -2070,6 +2082,7 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
         slow = 0;
       }
     }
+    renderer.render(scene, camera);
   }
   const api = {
     init,
@@ -2080,6 +2093,7 @@ void main(){ float y=vUv.y; vec3 col=y>horizon?mix(b,a,smoothstep(horizon,1.,y))
     resize,
     stage,
     speak,
+    zoom,
     portrait,
     star: () => star && star.id,
     starName,

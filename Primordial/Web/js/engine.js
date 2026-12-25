@@ -254,7 +254,10 @@
     },
   };
 
+  // first is only for a player's first game. Food runs out fast, so the lucky cells soon have room to grow,
+  // few copies break, and Mutate nearly always finds the gene.
   const DIFF = {
+    first: { name: 'First steps', kill: 1.4, gain: 1.2, share: 1.5, brk: 0.25, mut: 3 },
     easy: { name: 'Explorer', kill: 0.65, gain: 1.8, share: 1.5 },
     normal: { name: 'Survivor', kill: 1, gain: 1, share: 1 },
     hard: { name: 'Extinction', kill: 1.25, gain: 0.72, share: 0.78 },
@@ -309,7 +312,7 @@
       c = CH[S.ch],
       d = DIFF[S.diff];
     const has = (k) => t.includes(k);
-    let brk = M_BREAK,
+    let brk = M_BREAK * (d.brk || 1),
       gain = c.mGain * d.gain,
       share = c.share * d.share,
       virus = c.virus,
@@ -359,7 +362,7 @@
       harm *= 1.2;
     }
     if (S.immune) harm = 0;
-    let mutGain = gain * 4; // before the lab edge: the soup edge is about ordinary copying
+    let mutGain = gain * 4 * (d.mut || 1); // before the lab edge: the soup edge is about ordinary copying
     if (S.lab) {
       const e = S.lab.ok ? EDGES[c.key] : { startE: -1 };
       gain *= e.gain || 1;
@@ -659,7 +662,7 @@
     const c = CH[S.ch];
     const k = c.hosts ? hostsWon(S) : carriers(S);
     const stars = S.over !== 'win' ? 0 : k >= c.stars[1] ? 3 : k >= c.stars[0] ? 2 : 1;
-    const mul = S.diff === 'hard' ? 1.5 : S.diff === 'easy' ? 0.7 : 1;
+    const mul = S.diff === 'hard' ? 1.5 : S.diff === 'normal' ? 1 : 0.7;
     const score =
       S.over !== 'win'
         ? Math.round(S.gen * 10 * mul)

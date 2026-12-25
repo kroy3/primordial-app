@@ -7,7 +7,8 @@ const MOVE = (window.MOVE = (() => {
     BIG = 3, // how many full sheets to keep in memory
     sheets = new Map(), // name → Promise of { src, w, h, n }
     clocks = {}, // name → when it started, so a picture that comes back carries on
-    live = new Set();
+    live = new Set(),
+    seen = new WeakSet(); // a new card and the pictures in it can both be reported: draw each one once
   let on = false,
     raf = 0,
     last = 0;
@@ -127,7 +128,10 @@ const MOVE = (window.MOVE = (() => {
   const find = (root) => {
     if (!on || root.nodeType !== 1) return;
     for (const i of [root, ...root.querySelectorAll('img[data-pic]')])
-      if (i.dataset.pic && MOTION[i.dataset.pic]) play(i);
+      if (i.dataset.pic && MOTION[i.dataset.pic] && !seen.has(i)) {
+        seen.add(i);
+        play(i);
+      }
   };
   new MutationObserver((list) => list.forEach((c) => c.addedNodes.forEach(find))).observe(
     document.documentElement,

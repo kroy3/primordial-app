@@ -8,6 +8,8 @@
   --paper: #fbf7ee;
   --navy: #12304a;
   --teal: #1b8a72;
+  --game: 'Baloo 2', system-ui, sans-serif;
+  --mark: #ffd75e;
   --sat: env(safe-area-inset-top, 0px);
   --sab: env(safe-area-inset-bottom, 0px);
   --sal: env(safe-area-inset-left, 0px);
@@ -25,7 +27,7 @@ body {
   background: var(--deep);
   color: var(--ink);
   font:
-    600 16px/1.35 Nunito,
+    700 16px/1.4 Nunito,
     system-ui,
     sans-serif;
   overscroll-behavior: none;
@@ -158,22 +160,25 @@ h3,
   text-overflow: ellipsis;
 }
 #chEra {
-  font-size: 0.8rem;
-  color: var(--dim);
+  font-size: 0.88rem;
+  color: #c3dde6;
   font-weight: 700;
+  font-family: var(--game);
 }
 #chTitle {
-  font-size: 1.45rem;
+  font-size: 1.7rem;
+  text-shadow: 0 2px 0 #04283a;
 }
 .turn {
-  font-size: 0.8rem;
-  color: var(--dim);
+  font-size: 0.88rem;
+  color: #c3dde6;
   text-align: right;
   line-height: 1.1;
+  font-family: var(--game);
 }
 .turn b {
   display: block;
-  font: 800 1.25rem/1 'Baloo 2';
+  font: 800 1.4rem/1 var(--game);
   color: #fff;
 }
 .icon {
@@ -256,24 +261,28 @@ h3,
   border: 1px solid var(--edge);
   border-radius: 13px;
   padding: 6px 8px 6px 11px;
-  font-size: 0.88rem;
+  font-size: 1.05rem;
   font-weight: 700;
   display: flex;
   gap: 8px;
   align-items: center;
+  font-family: var(--game);
+  line-height: 1.2;
 }
 .goal span:first-of-type {
   flex: 1;
 }
 .goal .count {
   flex: none;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--gold);
   border-radius: 9px;
   padding: 3px 9px;
-  font: 800 1rem/1.2 'Baloo 2';
+  font: 800 1.15rem/1.2 var(--game);
+  color: var(--navy);
 }
 .goal .count.met {
-  background: #1b8a72;
+  background: #2bb389;
+  color: #04231b;
 }
 .panel {
   background: var(--glass);
@@ -284,8 +293,9 @@ h3,
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  font-family: var(--game);
 }
 .meters .panel {
   padding: 6px 10px;
@@ -298,7 +308,8 @@ h3,
   white-space: nowrap;
 }
 .meters .lab b {
-  font-family: 'Baloo 2';
+  font-family: var(--game);
+  font-weight: 800;
 }
 .bar {
   height: 7px;
@@ -322,10 +333,11 @@ h3,
   width: 100%;
   margin-top: 7px;
   padding: 5px 11px;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   font-weight: 700;
   text-align: left;
   min-height: 40px;
+  font-family: var(--game);
 }
 .strip:hover {
   background: rgba(20, 60, 78, 0.85);
@@ -347,10 +359,11 @@ h3,
 .why {
   padding: 8px 11px;
   margin-top: 7px;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   min-height: 62px;
   max-height: 22vh;
   overflow-y: auto;
+  font-weight: 700;
 }
 .why p {
   margin: 2px 0;
@@ -367,8 +380,9 @@ h3,
   align-items: center;
   gap: 4px;
   margin-top: 8px;
-  font-size: 0.82rem;
-  color: var(--dim);
+  font-size: 0.95rem;
+  color: #c3dde6;
+  font-family: var(--game);
 }
 .energy i {
   width: 20px;
@@ -423,16 +437,18 @@ h3,
 }
 .act b {
   display: block;
-  font: 800 1.08rem/1.05 'Baloo 2';
+  font: 800 1.28rem/1.05 var(--game);
   margin-top: 1px;
+  text-shadow: 0 2px 0 var(--d);
 }
 .act small {
   display: block;
-  font-size: 0.72rem;
-  line-height: 1.15;
+  font-size: 0.8rem;
+  line-height: 1.1;
   font-weight: 700;
   margin-top: 2px;
   min-height: 1.65em;
+  font-family: var(--game);
 }
 .act .cost {
   position: absolute;
@@ -551,7 +567,7 @@ h3,
   border-radius: 10px;
   padding: 6px 9px;
   margin-top: 5px;
-  font-weight: 600;
+  font-weight: 700;
   min-height: 40px;
 }
 .bot:first-child {
@@ -701,7 +717,7 @@ h3,
   vertical-align: -0.2em;
 }
 .ask {
-  font-size: 1.14rem;
+  font-size: 1.32rem;
   margin: 14px 0 0;
   line-height: 1.2;
 }
@@ -713,7 +729,7 @@ h3,
   padding: 10px 13px;
 }
 .labcard .choice b {
-  font: 700 1rem/1.25 Nunito;
+  font: 800 1.12rem/1.2 var(--game);
 }
 .choice:disabled {
   opacity: 0.75;
@@ -729,8 +745,8 @@ h3,
   padding: 10px 13px;
 }
 .bars figcaption {
-  font-weight: 800;
   margin-bottom: 5px;
+  font: 800 1.1rem/1.2 var(--game);
 }
 .bars div {
   text-align: left;
@@ -738,7 +754,7 @@ h3,
   grid-template-columns: minmax(66px, 34%) 1fr 30px;
   align-items: center;
   gap: 9px;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   margin: 4px 0;
   line-height: 1.15;
 }
@@ -763,9 +779,8 @@ h3,
   align-items: center;
   gap: 6px;
   color: #13694f;
-  font-weight: 800;
-  font-size: 0.86rem;
   margin-top: 12px;
+  font: 800 1rem/1.2 var(--game);
 }
 .logged + .fact {
   margin-top: 5px;
@@ -775,7 +790,7 @@ h3,
   display: block;
   color: #4d6779;
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-top: 5px;
 }
 @keyframes grow {
@@ -790,7 +805,7 @@ h3,
   background: #ece4ff;
   border-radius: 15px;
   padding: 9px 13px;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .fromlab svg {
   flex: none;
@@ -815,7 +830,7 @@ h3,
 }
 .promo b {
   display: block;
-  font: 800 1.25rem/1.1 'Baloo 2';
+  font: 800 1.45rem/1.1 var(--game);
 }
 .promo small {
   color: var(--dim);
@@ -902,7 +917,7 @@ h3,
 /* ---- agent panel ---- */
 #drawer .who small {
   display: block;
-  font: 600 0.78rem/1.1 Nunito;
+  font: 700 0.78rem/1.1 Nunito;
   color: #cfc8ec;
   margin-top: 3px;
 }
@@ -1225,16 +1240,14 @@ h3,
 #title h1 {
   font-size: clamp(3.3rem, 15vw, 7.4rem);
   letter-spacing: -0.035em;
-  color: #fff;
-  text-shadow:
-    0 4px 0 rgba(4, 60, 80, 0.55),
-    0 14px 50px rgba(0, 30, 50, 0.6);
 }
 #title .tag {
-  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
   margin: 8px auto 0;
   text-wrap: balance;
   text-shadow: 0 2px 12px rgba(0, 20, 30, 0.9);
+  font-family: var(--game);
+  line-height: 1.2;
 }
 .menu {
   width: 100%;
@@ -1262,11 +1275,12 @@ h3,
   border: 1px solid var(--edge);
   border-radius: 16px;
   padding: 10px 4px;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 700;
   display: grid;
   justify-items: center;
   gap: 4px;
+  font-family: var(--game);
 }
 .tile:hover {
   background: rgba(26, 76, 96, 0.85);
@@ -1313,15 +1327,21 @@ h3,
   text-wrap: balance;
 }
 .card h2 {
-  font-size: 1.85rem;
-  margin: 2px 0 6px;
+  font-size: 2.1rem;
+  margin: 2px 0 10px;
+  text-decoration: underline var(--mark) 0.16em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
+  display: flow-root;
 }
 .card p {
   margin: 0.5rem 0;
+  line-height: 1.42;
 }
 .card .sub {
   color: #4d6779;
-  font-size: 0.92rem;
+  font-size: 1.02rem;
+  font-family: var(--game);
 }
 .card .x {
   position: sticky;
@@ -1359,20 +1379,21 @@ h3,
   background: #ffe9ad;
   border-radius: 15px;
   padding: 10px 13px;
-  font-weight: 700;
   margin-top: 10px;
+  font: 700 1.08rem/1.25 var(--game);
 }
 .fact {
   background: #dfeefa;
   border-radius: 15px;
   padding: 11px 13px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   margin-top: 10px;
   text-align: left;
 }
 .fact h3 {
-  font-size: 1.02rem;
+  font-size: 1.2rem;
   margin-bottom: 3px;
+  color: #0f4f7a;
 }
 .stars {
   display: flex;
@@ -1389,11 +1410,12 @@ h3,
   gap: 14px;
   flex-wrap: wrap;
   margin-top: 10px;
-  font-size: 0.88rem;
+  font-size: 1rem;
   color: #4d6779;
+  font-family: var(--game);
 }
 .ok {
-  font: 800 1.25rem/1 'Baloo 2';
+  font: 800 1.42rem/1 var(--game);
   color: #fff;
   border: 0;
   border-radius: 18px;
@@ -1404,6 +1426,7 @@ h3,
     inset 0 2px 0 rgba(255, 255, 255, 0.25),
     0 5px 0 #0c5444;
   min-width: 180px;
+  text-shadow: 0 2px 0 #0c5444;
 }
 .ok:hover {
   filter: brightness(1.08);
@@ -1414,10 +1437,12 @@ h3,
 }
 .ok small {
   display: block;
-  font: 700 0.86rem/1.2 Nunito;
+  font: 700 1rem/1.1 var(--game);
   margin-top: 4px;
+  text-shadow: none;
 }
 .ok.red {
+  text-shadow: 0 2px 0 #7a1f1f;
   background: #c23b3b;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.25),
@@ -1433,6 +1458,8 @@ h3,
   text-decoration: underline;
   padding: 8px;
   min-height: 40px;
+  font-family: var(--game);
+  font-size: 1.04rem;
 }
 .choices {
   display: grid;
@@ -1678,7 +1705,7 @@ h3,
 .set small {
   display: block;
   color: #4d6779;
-  font-weight: 600;
+  font-weight: 700;
 }
 .seg {
   display: flex;
@@ -1794,6 +1821,24 @@ kbd {
 @media (max-width: 380px) {
   .energy i {
     width: 13px;
+  }
+  #chTitle {
+    font-size: 1.22rem;
+  }
+  .goal {
+    font-size: 0.92rem;
+  }
+  .meters {
+    font-size: 0.8rem;
+  }
+  .meters .panel {
+    padding: 6px 8px;
+  }
+  .tile {
+    font-size: 0.9rem;
+  }
+  .card h2 {
+    font-size: 1.8rem;
   }
   .act b {
     font-size: 0.95rem;
@@ -2194,17 +2239,17 @@ kbd {
   border-radius: 6px 18px 18px;
   background: var(--paper);
   color: var(--navy);
-  font-size: 1.06rem;
-  line-height: 1.3;
   box-shadow: 0 6px 20px #0006;
+  font: 700 1.24rem/1.24 var(--game);
 }
 .say b {
   display: block;
   width: max-content;
-  margin-bottom: 1px;
-  padding-bottom: 1px;
-  font: 800 0.95rem/1.15 'Baloo 2';
-  border-bottom: 3px solid var(--who);
+  margin-bottom: 5px;
+  font: 800 0.98rem/1 var(--game);
+  padding: 3px 10px 2px;
+  border-radius: 9px;
+  background: var(--who);
 }
 .say.inset {
   margin: 10px 0;
@@ -2213,7 +2258,7 @@ kbd {
 .say.inset p {
   background: #e7f1f4;
   box-shadow: none;
-  font-size: 1rem;
+  font-size: 1.12rem;
 }
 .say small {
   display: block;
@@ -2232,12 +2277,13 @@ kbd {
   animation: rise 0.5s;
 }
 .opening h2 {
-  font-size: clamp(2.3rem, 9vw, 4rem);
+  font-size: clamp(3rem, 13.5vw, 6rem);
 }
 .opening p {
-  margin: 4px 0 0;
-  font: 700 1.35rem/1.2 'Baloo 2';
+  margin: 8px 0 0;
+  font: 700 1.6rem/1.15 var(--game);
   color: #ffe2a0;
+  text-wrap: balance;
 }
 .rumor {
   margin: 12px 0;
@@ -2249,12 +2295,14 @@ kbd {
   border-left: 5px solid #e9a820;
 }
 .rumor small {
-  font-weight: 700;
   color: #6b5524;
+  font: 700 1rem/1.2 var(--game);
 }
 .rumor q {
   display: block;
-  font: 800 1.2rem/1.2 'Baloo 2';
+  font: 800 1.45rem/1.15 var(--game);
+  color: #8a3b00;
+  margin: 2px 0 6px;
 }
 .rumor p {
   margin: 5px 0 0;
@@ -2268,14 +2316,16 @@ kbd {
 }
 #scene .ok {
   margin: 0;
+  white-space: nowrap;
 }
 .dots {
   display: flex;
-  gap: 7px;
+  flex-shrink: 1;
+  gap: clamp(3px, 1.6vw, 7px);
 }
 .dots i {
-  width: 9px;
-  height: 9px;
+  width: clamp(6px, 2.1vw, 9px);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #ffffff44;
 }
@@ -2300,6 +2350,293 @@ kbd {
   }
 }
 
+/* ---- the opening story: Pip's DNA and a few words ---- */
+.tell {
+  padding: 14px 16px 15px;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--navy);
+  box-shadow: 0 6px 20px #0006;
+  font: 700 1.3rem/1.28 var(--game);
+}
+.tell p {
+  margin: 0;
+}
+.strand {
+  display: flex;
+  justify-content: center;
+  margin: -2px -2px 12px;
+  padding: 11px 10px 9px;
+  border-radius: 14px;
+  background: linear-gradient(#0b3242, #071f2c);
+}
+.strand > span {
+  flex: 0 1 158px;
+  min-width: 0;
+  text-align: center;
+}
+.strand > span > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.strand > span > svg path {
+  fill: none;
+  stroke-width: 3.2;
+}
+.strand .s {
+  stroke: #9fc4cf;
+  stroke-width: 3;
+}
+.strand .skin {
+  --a: #4fd6e0;
+  --b: #2b9fb4;
+}
+.strand .eat {
+  --a: #9be07a;
+  --b: #5cae52;
+}
+.strand .tool {
+  --a: #ffdf6e;
+  --b: #ffc02e;
+}
+.strand .a {
+  stroke: var(--a);
+}
+.strand .b {
+  stroke: var(--b);
+}
+.strand .odd {
+  stroke: #ff9a4d;
+  stroke-width: 4.6;
+}
+.strand .tool .s {
+  stroke: #ffe9a6;
+}
+.strand > .tool > svg {
+  filter: drop-shadow(0 0 7px #ffcf5a99);
+}
+.strand b {
+  display: block;
+  margin-top: 5px;
+  font: 800 clamp(0.86rem, 3.7vw, 1.02rem) / 1.1 var(--game);
+  white-space: nowrap;
+  color: #fff;
+}
+.strand .spare b,
+.strand .changed b {
+  color: #ffc89a;
+}
+.strand .tool b {
+  color: #ffe08a;
+}
+.strand .spare,
+.strand .new {
+  animation: pop 0.6s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+.strand .changed .odd {
+  animation: letter 0.5s backwards;
+}
+.strand .changed .odd ~ .odd {
+  animation-delay: 0.45s;
+}
+.strand .changed .odd ~ .odd ~ .odd {
+  animation-delay: 0.9s;
+}
+@keyframes letter {
+  0% {
+    stroke: var(--a);
+    stroke-width: 9;
+  }
+}
+
+/* ---- the first game: one thing at a time ---- */
+.guide {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-bottom: 6px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: linear-gradient(#fff8df, #ffe9ad);
+  color: var(--navy);
+  font: 700 1.16rem/1.3 var(--game);
+  box-shadow: 0 3px 0 #d9a62e;
+}
+.guide:last-child {
+  margin-bottom: 0;
+}
+.guide > svg {
+  flex: none;
+  margin-top: 1px;
+}
+.why .guide p {
+  display: block;
+  margin: 0;
+}
+.act[hidden] {
+  display: none;
+}
+.rookie .acts {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+.rookie .strip,
+.rookie .energy .botbtn,
+.rookie.calmsea .meters .panel + .panel {
+  display: none;
+}
+.onemove .energy,
+.onemove .act .cost {
+  display: none;
+}
+.rookie.calmsea .meters {
+  grid-template-columns: 1fr;
+}
+.rookie .why {
+  max-height: 30vh;
+}
+.newmoves {
+  text-align: left;
+}
+
+/* ---- letters ---- */
+/* Everything is bold, so size, color and a marker pen do the emphasizing. */
+.logo {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  color: #fff;
+  letter-spacing: -0.02em;
+  text-shadow:
+    -3px -2px 0 #063247,
+    3px -2px 0 #063247,
+    -3px 2px 0 #063247,
+    3px 2px 0 #063247,
+    0 -3px 0 #063247,
+    0 5px 0 #063247,
+    0 8px 0 #02131d,
+    0 16px 40px #000a;
+}
+/* the color of the letters lies on top, so that the outline stays behind them */
+.logo::after {
+  content: attr(data-t);
+  content: attr(data-t) / '';
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(#fff 34%, #a8f0f4 56%, #ffd75e 88%);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.opening small {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 14px 3px;
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--navy);
+  font: 800 1rem/1.2 var(--game);
+  text-shadow: none;
+}
+.card b,
+.card strong {
+  font-weight: 800;
+}
+.card > p b,
+.fact b,
+.rumor p b,
+.tell p b {
+  color: #0a5446;
+}
+.labcard > p b,
+.rumor p b,
+.tell p b {
+  background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 34% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.tell p b {
+  font-weight: 800;
+  animation: marker 0.7s 0.35s backwards ease-out;
+}
+@keyframes marker {
+  0% {
+    background-size: 0 34%;
+  }
+}
+.why b {
+  color: #ffe08a;
+}
+.guide b {
+  display: inline-block;
+  padding: 2px 6px 0;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #ffe08a;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.card.wide,
+.choice span {
+  font-weight: 700;
+}
+.card h3 {
+  font-size: 1.25rem;
+}
+
+/* long cards scroll, but the way on stays in view */
+.way {
+  position: sticky;
+  bottom: -20px;
+  z-index: 1;
+  margin: 0 -20px -8px;
+  padding: 22px 20px;
+  text-align: center;
+  background: linear-gradient(transparent, var(--paper) 20px);
+}
+.way:last-child {
+  margin-bottom: -20px;
+}
+.card .way .ok {
+  margin-top: 0;
+}
+.tell p,
+.say p,
+.why .guide p,
+.card p {
+  text-wrap: pretty;
+}
+.guide strong {
+  font-weight: 800;
+  background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% 34% no-repeat;
+}
+
+/* phones held sideways: the DNA goes next to the words, so the cells stay in sight */
+@media (max-height: 520px) and (min-width: 560px) {
+  .tell {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 14px;
+    font-size: 1.12rem;
+  }
+  .tell .strand {
+    margin: 0;
+    padding: 7px 8px;
+  }
+  .strand b {
+    font-size: 0.8rem;
+  }
+  .rookie .why {
+    max-height: none;
+  }
+}
+
 /* ---- one cell says something ---- */
 #say {
   position: fixed;
@@ -2311,12 +2648,12 @@ kbd {
   border-radius: 15px;
   background: var(--paper);
   color: var(--navy);
-  font-size: 0.95rem;
-  line-height: 1.22;
   box-shadow: 0 6px 20px #0007;
   pointer-events: none;
+  font: 700 1.1rem/1.15 var(--game);
 }
 #say b {
+  display: block;
   color: #0f6170;
 }
 #say::after {
@@ -2388,6 +2725,8 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .say,
   .opening,
+  .strand *,
+  .tell b,
   #zoom {
     animation: none;
   }
