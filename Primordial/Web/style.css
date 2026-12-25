@@ -2370,17 +2370,17 @@ kbd {
   border-radius: 14px;
   background: linear-gradient(#0b3242, #071f2c);
 }
-.strand span {
+.strand > span {
   flex: 0 1 158px;
   min-width: 0;
   text-align: center;
 }
-.strand svg {
+.strand > span > svg {
   display: block;
   width: 100%;
   overflow: visible;
 }
-.strand path {
+.strand > span > svg path {
   fill: none;
   stroke-width: 3.2;
 }
@@ -2413,7 +2413,7 @@ kbd {
 .strand .tool .s {
   stroke: #ffe9a6;
 }
-.strand .tool svg {
+.strand > .tool > svg {
   filter: drop-shadow(0 0 7px #ffcf5a99);
 }
 .strand b {
@@ -2572,12 +2572,13 @@ kbd {
   color: #ffe08a;
 }
 .guide b {
-  padding: 0 5px 1px;
-  line-height: 1;
+  display: inline-block;
+  padding: 2px 6px 0;
   border-radius: 6px;
   background: var(--navy);
   color: #ffe08a;
   font-weight: 800;
+  line-height: 1.1;
 }
 .card.wide,
 .choice span {
