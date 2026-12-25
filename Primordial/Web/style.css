@@ -2522,8 +2522,8 @@ kbd {
 }
 /* the color of the letters lies on top, so that the outline stays behind them */
 .logo::after {
-  content: attr(data-t);
-  content: attr(data-t) / '';
+  content: attr(data-word);
+  content: attr(data-word) / '';
   position: absolute;
   inset: 0;
   color: transparent;
