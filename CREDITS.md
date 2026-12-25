@@ -7,6 +7,7 @@ The code is under the MIT license (`LICENSE`). The game text, figures, badges, i
 - **Science content** based on Marco Fondi, *Bioinformatics of Genome Evolution: From Ancestral to Modern Metabolism*, Firenze University Press, 2011 (ISBN 978-88-6655-045-7). The game paraphrases ideas from the book; it does not reproduce its text or figures.
 - Further sources are listed in the game under Field guide > Sources.
 - **Music and sound effects** are made by the game itself, from the tunes in `Primordial/Web/js/music.js` and the players in `Primordial/Web/js/audio.js`. The sitar, tanpura, santur, kamancheh, ney and drums are imitations made with maths, not recordings of musicians. The tunes borrow from living traditions: the scale and a typical opening phrase of the raga Yaman, the five notes of the raga Bhupali, the tabla cycle keherwa, and the quick upper grace notes of Persian fiddle playing. They are not performances of a raga or a dastgah.
+- **App icon**: a cell drawn by the game's own code, with a double helix added by a script. It stands for the new gene and isn't true to scale.
 - Game design, code and art: Kushal Raj Roy.
 
 ## Pictures
