@@ -8,7 +8,7 @@ A free 3D browser game built on real phage experiments. Nothing to install, no s
 
 [![Play in your browser](https://img.shields.io/badge/Play_now-in_your_browser-1f8f74?style=for-the-badge)](https://kroy3.github.io/primordial-app/)
 
-<a href="https://kroy3.github.io/primordial-app/"><img src="docs/media/gameplay.webp" width="860" alt="Gameplay: the title screen, cells gossiping about food, a question in the phage lab, the result, a family of cells growing, and a close-up of the new gene making food"></a>
+<a href="https://kroy3.github.io/primordial-app/"><img src="docs/media/gameplay.webp" width="860" alt="Half a minute of the game: the opening story, in which a copying mistake gives one cell a gene that makes food; a cell gossiping about hunger; the first game, where cells without the gene starve; a close-up of the new gene; and a phage experiment with its result"></a>
 
 [![Tests](https://github.com/kroy3/primordial-app/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/kroy3/primordial-app/actions/workflows/pages.yml)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
