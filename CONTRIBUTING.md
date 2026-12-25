@@ -26,6 +26,8 @@ All paths are inside `Primordial/Web/`.
 
 **Change the odds or rules.** Edit `js/engine.js`, then run `npm run balance -- soup` before and after. The chapter names are `soup`, `swap`, `nitro`, `oxygen`, `merger`, `together`, `land` and `today`. Put both results in your pull request. Constantly pressing one button shouldn't beat a sensible plan.
 
+**Change the first minutes.** The opening story and the guide in the first game are in `js/first.js`. Assume that the player has never heard of genes: one new idea per tap, at most 25 words. The tests play the first game hundreds of times. Following the guide has to win at least 95% of them.
+
 **Change the story.** The gossip, rumors and cliffhangers are in `js/chapters.js`. Lines have at most 25 words, lines during the game at most 9. A cell may be wrong, but the `truth` line has to be right.
 
 **Add a story picture.** Save it as WebP, 1280 by 720 and under 120 KB, in `assets/images/`. Add its name to `PICS` in `js/chapters.js` with alt text, and to the list in `sw.js`. If you replace a picture that moves, take its name out of `MOTION` too. Look for mistakes first: bacteria have no nucleus, and there were no fish or plants before Chapter 7.

@@ -892,13 +892,13 @@ const LAB = {
     src: 'Luria and Delbrück, 1943',
     v: [
       {
-        q: 'When did the resistance mutations happen?',
+        q: 'When did that mutation happen?',
         setup:
-          'You grow six separate flasks of bacteria, then add phages to all of them at the same moment. Nearly everything dies, but a few bacteria <b>resist</b>.',
+          'You grow bacteria in six separate flasks, then add <b>phages</b>, viruses that attack bacteria, to all six at the same moment. Nearly all bacteria die. A few survive, thanks to a lucky mutation.',
         opts: [
           ['Before the phages came, by chance', 1],
           [
-            'When the phages came, because they were needed',
+            'When the phages came, because it was needed',
             0,
             'Then all six flasks would have about the same number of survivors.',
           ],
@@ -1569,6 +1569,10 @@ const HONEST = [
   [
     "Cells don't gossip",
     'Real cells have no faces, no names and no opinions. But they do send signals: many bacteria release small molecules, notice how many others are around, and act together. Biologists call it quorum sensing.',
+  ],
+  [
+    'The opening story is squeezed',
+    'Copying a gene twice and changing the spare is one real way to get a new gene. It takes a huge number of generations, not nine taps, and real cells have hundreds or thousands of genes, not two.',
   ],
   [
     'A turn is not one generation',

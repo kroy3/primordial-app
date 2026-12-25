@@ -47,6 +47,8 @@ That is one of the lab decisions in the game. You use what you learn to guide a 
 
 ## Eight chapters, from the first ocean to antibiotics
 
+New to genes? The game opens with a short story about how a copying mistake can become a new gene, and your first game has only two moves.
+
 Every chapter starts with gossip. Murmur has heard something, Grudge has survived worse, and Pip asks the question you were about to ask. What they believe is usually wrong, so you take the **rumor** to the lab, test it on phages, and then find out what it means for the cells.
 
 > **Murmur:** Three of our cousins went inside that giant. None came out.<br>
