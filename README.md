@@ -93,7 +93,7 @@ This is an old picture from the game. We have since fixed it. Our lab pictures w
 
 - **Honest odds.** The chances on the buttons are the ones the game uses. Automated players test the balance of every chapter.
 - **An agent without AI.** Dr. Phage-Bot is a short, readable list of rules. It asks questions instead of giving answers.
-- **Music made of code.** Each chapter has its own synth score and background sounds, played live. There isn't a single audio file.
+- **Music that evolves.** Chapter 1 starts with three notes. Each chapter copies them and changes something, like a gene, until the finale plays the whole tune. You hear a sitar, a kamancheh (a Persian fiddle), a reed flute, a santur and a synth, all worked out by code while you play. There isn't a single audio file.
 - **Private and offline.** No accounts, ads, tracking or outside requests. After one visit, it works without a connection.
 - **Sources included.** The field guide lists the studies, and what the game simplifies.
 
@@ -148,9 +148,11 @@ flowchart LR
   agent["agent.js: Dr. Phage-Bot and ranks"] --> ui
   content["content.js: all the story text"] --> ui
   ui --> world["world.js: 3D scenes"]
-  ui --> audio["audio.js: synth music"]
+  ui --> audio["audio.js: players and sound effects"]
+  music["music.js: the tunes"] --> audio
   engine --> tests["tests: automated players"]
   agent --> tests
+  music --> tests
 ```
 
 <details>

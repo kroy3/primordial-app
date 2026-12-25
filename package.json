@@ -7,7 +7,7 @@
   "repository": "github:kroy3/primordial-app",
   "scripts": {
     "start": "node tests/serve.js",
-    "test": "node --test tests/engine.test.js tests/agent.test.js tests/audio.test.js tests/story.test.js tests/first.test.js",
+    "test": "node --test tests/engine.test.js tests/agent.test.js tests/audio.test.js tests/music.test.js tests/story.test.js tests/first.test.js",
     "balance": "node tests/bots.js",
     "format": "npx prettier@3.10.3 --write ."
   }

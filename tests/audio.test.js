@@ -7,7 +7,11 @@ const test = require('node:test'),
   fs = require('node:fs'),
   path = require('node:path');
 const js = (f) => fs.readFileSync(path.join(__dirname, '../Primordial/Web/js', f), 'utf8');
-const E = require('../Primordial/Web/js/engine.js');
+const E = require('../Primordial/Web/js/engine.js'),
+  M = require('../Primordial/Web/js/music.js');
+// Working out a string takes a few milliseconds, so all the pretend players share the finished ones.
+const strings = {},
+  MUSIC = { ...M, string: (k, m) => (strings[k + m] ??= M.string(k, m)) };
 
 function player() {
   const oscs = [],
@@ -71,11 +75,11 @@ function player() {
     }
     createGain = () => node({ gain: param(1, true) });
     createStereoPanner = () => node({ pan: param() });
-    createBiquadFilter = () => node({ frequency: param(350), Q: param(1) });
+    createBiquadFilter = () => node({ frequency: param(350), Q: param(1), gain: param() });
     createDelay = () => node({ delayTime: param() });
     createConvolver = () => node();
     createBufferSource = () => {
-      const s = node();
+      const s = node({ playbackRate: param(1) });
       noises.push(s);
       return s;
     };
@@ -99,6 +103,7 @@ function player() {
   const window = { AudioContext };
   vm.runInNewContext(js('audio.js'), {
     window,
+    MUSIC,
     setInterval: (f) => (pump = f),
     setTimeout: (f) => f(),
   });
@@ -123,9 +128,12 @@ test('every era plays its whole song, calm and tense, without an error', () => {
     const length = (64 * 60) / p.SND.SCORE[key].bpm;
     for (const tension of [0, 0.5, 1]) {
       p.SND.setTension(tension);
-      const before = p.oscs.length;
+      const before = p.oscs.length,
+        plucks = () => p.noises.filter((n) => !n.loop).length,
+        plucked = plucks();
       p.run(length);
       assert.ok(p.oscs.length - before > 100, `${key} is almost silent at tension ${tension}`);
+      assert.ok(plucks() - plucked >= 60, `${key}: the strings are missing at tension ${tension}`);
     }
   }
 });

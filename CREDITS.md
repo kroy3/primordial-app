@@ -6,7 +6,7 @@ The code is under the MIT license (`LICENSE`). The game text, figures, badges, i
 - **Baloo 2** and **Nunito** fonts, SIL Open Font License 1.1. Copies: `Primordial/Web/fonts/OFL-*.txt`.
 - **Science content** based on Marco Fondi, *Bioinformatics of Genome Evolution: From Ancestral to Modern Metabolism*, Firenze University Press, 2011 (ISBN 978-88-6655-045-7). The game paraphrases ideas from the book; it does not reproduce its text or figures.
 - Further sources are listed in the game under Field guide > Sources.
-- **Music and sound effects** are synthesized by the game itself (`Primordial/Web/js/audio.js`).
+- **Music and sound effects** are made by the game itself, from the tunes in `Primordial/Web/js/music.js` and the players in `Primordial/Web/js/audio.js`. The sitar, tanpura, santur, kamancheh, ney and drums are imitations made with maths, not recordings of musicians. The tunes borrow from living traditions: the scale and a typical opening phrase of the raga Yaman, the five notes of the raga Bhupali, the tabla cycle keherwa, and the quick upper grace notes of Persian fiddle playing. They are not performances of a raga or a dastgah.
 - Game design, code and art: Kushal Raj Roy.
 
 ## Pictures
