@@ -290,6 +290,22 @@ test('every [icon] in the story text exists', () => {
   assert.deepStrictEqual([...new Set(wrong)], [], 'unknown icon names');
 });
 
+test('every icon is referenced outside icons.js', () => {
+  const icons = vm.runInNewContext(read('js/icons.js') + ';ICONS'),
+    scripts = fs
+      .readdirSync(path.join(web, 'js'))
+      .filter((f) => f.endsWith('.js') && f !== 'icons.js'),
+    text = [read('index.html'), ...scripts.map((f) => read('js/' + f))].join('\n');
+  // Look for quoted names and [story] markers. The audio code also has a variable named home.
+  for (const name of Object.keys(icons)) {
+    const forms = ["'" + name + "'", '"' + name + '"', '`' + name + '`', '[' + name + ']'];
+    assert.ok(
+      forms.some((form) => text.includes(form)),
+      'unused icon: ' + name,
+    );
+  }
+});
+
 test('app icons exist and match the sizes in the manifest', () => {
   const { icons } = JSON.parse(read('manifest.webmanifest'));
   assert.ok(icons.length > 0);
