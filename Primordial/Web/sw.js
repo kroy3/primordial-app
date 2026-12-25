@@ -11,6 +11,7 @@ const CORE = [
   'js/engine.js',
   'js/agent.js',
   'js/icons.js',
+  'js/music.js',
   'js/audio.js',
   'js/content.js',
   'js/chapters.js',

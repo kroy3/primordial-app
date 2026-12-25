@@ -59,16 +59,16 @@ Every chapter starts with gossip. Murmur has heard something, Grudge has survive
 
 <table>
 <tr>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-1-soup.webp" alt="The Soup: a 3D scene from the game"><br><b>The Soup</b><br><sub>4 billion years ago<br>The food is running out</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-2-swap.webp" alt="The Great Swap: a 3D scene from the game"><br><b>The Great Swap</b><br><sub>3.8 billion years ago<br>Borrow a heat shield</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-3-nitro.webp" alt="Nitrogen Famine: a 3D scene from the game"><br><b>Nitrogen Famine</b><br><sub>3 billion years ago<br>Build a gene that never existed</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-4-oxygen.webp" alt="The Oxygen Crisis: a 3D scene from the game"><br><b>The Oxygen Crisis</b><br><sub>2.4 billion years ago<br>A new gas poisons the world</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-1-soup.webp" alt="Blue cells above a sandy seafloor. Four of them glow with the gene that makes food."><br><b>The Soup</b><br><sub>4 billion years ago<br>The food is running out</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-2-swap.webp" alt="Blue cells between glowing vents. Striped orange neighbors carry the heat shield, and a few blue cells have it too."><br><b>The Great Swap</b><br><sub>3.8 billion years ago<br>Borrow a heat shield</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-3-nitro.webp" alt="Cells swim among pairs of nitrogen atoms, above layered rock domes."><br><b>Nitrogen Famine</b><br><sub>3 billion years ago<br>Build a gene that never existed</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-4-oxygen.webp" alt="Cells under an orange sky. The ones with the new gene shine blue."><br><b>The Oxygen Crisis</b><br><sub>2.4 billion years ago<br>A new gas poisons the world</sub></td>
 </tr>
 <tr>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-5-merger.webp" alt="The Merger: a 3D scene from the game"><br><b>The Merger</b><br><sub>1.8 billion years ago<br>Move into a giant cell</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-6-together.webp" alt="Stronger Together: a 3D scene from the game"><br><b>Stronger Together</b><br><sub>800 million years ago<br>Hold on, or be eaten</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-7-land.webp" alt="Onto Land: a 3D scene from the game"><br><b>Onto Land</b><br><sub>500 million years ago<br>Help the first plants</sub></td>
-<td width="25%" align="center" valign="top"><img src="docs/media/era-8-today.webp" alt="The Antibiotic: a 3D scene from the game"><br><b>The Antibiotic</b><br><sub>Today<br>Now you play the germ</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-5-merger.webp" alt="Small glowing cells gather in and around five large purple cells."><br><b>The Merger</b><br><sub>1.8 billion years ago<br>Move into a giant cell</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-6-together.webp" alt="A red hunter with an open mouth swallows single cells, while others hold on to each other."><br><b>Stronger Together</b><br><sub>800 million years ago<br>Hold on, or be eaten</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-7-land.webp" alt="The first small plants stand in the sun. Bacteria crowd around their roots in the soil."><br><b>Onto Land</b><br><sub>500 million years ago<br>Help the first plants</sub></td>
+<td width="25%" align="center" valign="top"><img src="docs/media/era-8-today.webp" alt="Rod-shaped germs float above pink body cells. Two of them carry resistance."><br><b>The Antibiotic</b><br><sub>Today<br>Now you play the germ</sub></td>
 </tr>
 </table>
 
@@ -93,7 +93,7 @@ This is an old picture from the game. We have since fixed it. Our lab pictures w
 
 - **Honest odds.** The chances on the buttons are the ones the game uses. Automated players test the balance of every chapter.
 - **An agent without AI.** Dr. Phage-Bot is a short, readable list of rules. It asks questions instead of giving answers.
-- **Music made of code.** Each chapter has its own synth score and background sounds, played live. There isn't a single audio file.
+- **Music that evolves.** Chapter 1 starts with three notes. Each chapter copies them and changes something, like a gene, until the finale plays the whole tune. You hear a sitar, a kamancheh (a Persian fiddle), a reed flute, a santur and a synth, all worked out by code while you play. There isn't a single audio file.
 - **Private and offline.** No accounts, ads, tracking or outside requests. After one visit, it works without a connection.
 - **Sources included.** The field guide lists the studies, and what the game simplifies.
 
@@ -148,9 +148,11 @@ flowchart LR
   agent["agent.js: Dr. Phage-Bot and ranks"] --> ui
   content["content.js: all the story text"] --> ui
   ui --> world["world.js: 3D scenes"]
-  ui --> audio["audio.js: synth music"]
+  ui --> audio["audio.js: players and sound effects"]
+  music["music.js: the tunes"] --> audio
   engine --> tests["tests: automated players"]
   agent --> tests
+  music --> tests
 ```
 
 <details>
