@@ -79,6 +79,9 @@
     return minutes < 60 ? [Math.ceil(minutes), 'minute'] : [Math.round(minutes / 60), 'hour'];
   }
 
+  // Played past midnight: the next challenge is already open.
+  const newDaily = (played, today) => today > played;
+
   const dayBefore = (s) => {
     const [y, m, d] = s.split('-').map(Number);
     return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
@@ -160,6 +163,7 @@
     streak,
     daily,
     untilDaily,
+    newDaily,
     dayBefore,
     forecast,
   };
