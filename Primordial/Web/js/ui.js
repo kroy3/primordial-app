@@ -2602,7 +2602,8 @@
     const won = mode.ribbon.length === 3,
       old = D.daily && D.daily.date === mode.date ? D.daily.score : 0;
     if (!won) mode.score += ENG.result(S).score;
-    const best = mode.score > old;
+    const best = mode.score > old,
+      fresh = META.newDaily(mode.date, today());
     if (best) D.daily = { date: mode.date, score: mode.score };
     const earned = META.daily(D, mode.date, mode.ribbon.length);
     earned.opened.forEach(openIssue);
@@ -2615,7 +2616,7 @@
       )
       .join(' | ');
     show(
-      `<div class="hero" style="background:${won ? '#1b8a72' : '#7a8791'}">${iconSVG(won ? 'trophy' : 'dead', 46, '#fff')}</div><h2>${won ? 'All three chapters survived!' : `You made it through ${plural(mode.ribbon.length, 'chapter')}`}</h2><p style="font-size:1.5rem;margin:.3rem"><b>${counted(mode.score)} points</b></p><p class="sub">${best && old ? 'A new best for today. ' : ''}The next challenge arrives in ${plural(...META.untilDaily(new Date()))}.</p><div class="tally"><span><b>${D.labStreak}</b>${D.labStreak === 1 ? 'day' : 'days'} in a row</span><span><b>+${counted(earned.gain)}</b>${earned.gain === 1 ? 'fragment' : 'fragments'}</span></div>${earned.opened.length ? `<div class="goalbox">${iconSVG('book', 24, '#8a5d00')}<span>Your fragments opened a special issue: <b>${PAPERS.issues[earned.opened[0]].title}</b> <button class="ba" id="is">Read it</button></span></div>` : nextUp()}${won ? '' : `<div class="goalbox">${iconSVG('bulb', 24, '#8a5d00')}<span>${T(STORY[CH[ci].key].tip)}</span></div>`}<button class="ok" id="sh">Copy result</button>${mode.ribbon.length ? '<button class="quiet" id="pc">Make a postcard</button>' : ''}<button class="quiet" id="ag">Play again</button><button class="quiet" id="hm">Back to the start</button>`,
+      `<div class="hero" style="background:${won ? '#1b8a72' : '#7a8791'}">${iconSVG(won ? 'trophy' : 'dead', 46, '#fff')}</div><h2>${won ? 'All three chapters survived!' : `You made it through ${plural(mode.ribbon.length, 'chapter')}`}</h2><p style="font-size:1.5rem;margin:.3rem"><b>${counted(mode.score)} points</b></p><p class="sub">${fresh ? 'A new daily challenge is ready.' : `${best && old ? 'A new best for today. ' : ''}The next challenge arrives in ${plural(...META.untilDaily(new Date()))}.`}</p><div class="tally"><span><b>${D.labStreak}</b>${D.labStreak === 1 ? 'day' : 'days'} in a row</span><span><b>+${counted(earned.gain)}</b>${earned.gain === 1 ? 'fragment' : 'fragments'}</span></div>${earned.opened.length ? `<div class="goalbox">${iconSVG('book', 24, '#8a5d00')}<span>Your fragments opened a special issue: <b>${PAPERS.issues[earned.opened[0]].title}</b> <button class="ba" id="is">Read it</button></span></div>` : nextUp()}${won ? '' : `<div class="goalbox">${iconSVG('bulb', 24, '#8a5d00')}<span>${T(STORY[CH[ci].key].tip)}</span></div>`}<button class="ok" id="sh">Copy result</button>${mode.ribbon.length ? '<button class="quiet" id="pc">Make a postcard</button>' : ''}<button class="quiet" id="ag">${fresh ? "Play today's challenge" : 'Play again'}</button><button class="quiet" id="hm">Back to the start</button>`,
     );
     const share = () =>
         copy(`Primordial daily ${mode.date}\n${marks}\n${mode.score} points` + link('?daily')),

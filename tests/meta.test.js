@@ -81,6 +81,13 @@ test('time until the next daily follows local midnight, including the last day o
   assert.deepEqual(M.untilDaily(new Date(2026, 1, 1, 0, 0)), [24, 'hour']);
 });
 
+test('a daily finished after midnight finds the next one open', () => {
+  assert.equal(M.newDaily('2026-06-14', '2026-06-14'), false, 'the same day');
+  assert.equal(M.newDaily('2026-06-14', '2026-06-15'), true, 'the next day');
+  assert.equal(M.newDaily('2026-12-31', '2026-12-31'), false, "New Year's Eve");
+  assert.equal(M.newDaily('2026-12-31', '2027-01-01'), true, "after New Year's Eve");
+});
+
 test('the daily: one streak a day, up to three fragments, and issues open at their totals', () => {
   const D = save();
   assert.equal(M.dayBefore('2027-01-01'), '2026-12-31');
