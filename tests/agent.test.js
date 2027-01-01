@@ -283,6 +283,22 @@ test('the game never links to another website, as the privacy page promises', ()
   assert.ok(!/<a\b|window\.open|location\.(href|assign|replace)/.test(code));
 });
 
+test('the page tells search engines what it is, and it matches the link preview', () => {
+  const html = read('index.html'),
+    og = (k) => html.match(new RegExp(`<meta property="og:${k}" content="([^"]+)">`))[1],
+    blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.strictEqual(blocks.length, 1);
+  const d = JSON.parse(blocks[0][1]);
+  assert.deepStrictEqual(d['@type'], ['VideoGame', 'WebApplication']);
+  assert.strictEqual(d.name, og('title'));
+  assert.strictEqual(d.url, og('url'));
+  assert.strictEqual(d.image, og('image'));
+  assert.strictEqual(d.offers.price, 0);
+  for (const k of ['description', 'inLanguage', 'genre']) assert.ok(d[k] && d[k].length, k);
+  assert.ok(!d.aggregateRating && !d.review, 'no invented ratings');
+  assert.strictEqual(html.match(/<link rel="canonical" href="([^"]+)">/)[1], og('url'));
+});
+
 test('every [icon] in the story text exists', () => {
   const { GCOL, ICONS } = vm.runInNewContext(read('js/icons.js') + ';({GCOL,ICONS})'),
     text = read('js/content.js').replace(/^\s*\/\/.*$/gm, ''),
