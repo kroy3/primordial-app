@@ -336,6 +336,39 @@ test('app icons exist and match the sizes in the manifest', () => {
   }
 });
 
+test('the pictures for the install window match the manifest and are not saved for offline play', () => {
+  const { screenshots } = JSON.parse(read('manifest.webmanifest')),
+    cached = vm.runInNewContext(read('sw.js') + ';FILES', { self: { addEventListener() {} } }),
+    sizesOf = (shape) => screenshots.filter((s) => s.form_factor === shape).map((s) => s.sizes);
+  let bytes = 0;
+  for (const { src, sizes, type, form_factor, label } of screenshots) {
+    const file = path.join(web, src);
+    assert.ok(fs.existsSync(file), src + ' is missing');
+    const jpg = fs.readFileSync(file);
+    bytes += jpg.length;
+    assert.equal(type, 'image/jpeg', src);
+    assert.equal(jpg.readUInt16BE(0), 0xffd8, src + ' is not a JPEG');
+    // skip the blocks before the frame header (C0 to C2), which has the height and the width
+    let at = 2;
+    while (jpg[at + 1] < 0xc0 || jpg[at + 1] > 0xc2) at += 2 + jpg.readUInt16BE(at + 2);
+    const high = jpg.readUInt16BE(at + 5),
+      wide = jpg.readUInt16BE(at + 7),
+      actual = `${wide}x${high}`;
+    assert.equal(actual, sizes, `${src} is ${actual}, but the manifest says ${sizes}`);
+    assert.equal(form_factor, wide > high ? 'wide' : 'narrow', src);
+    // Chrome leaves out pictures that are too small, too big or too long
+    const [short, long] = [wide, high].sort((a, b) => a - b);
+    assert.ok(short >= 320 && long <= 3840 && long <= 2.3 * short, `Chrome won't show ${src}`);
+    assert.match(label, /^[A-Z][^.]+\.$/, src + ' needs one sentence as its label');
+    assert.ok(!cached.includes(src), src + ' is not needed offline');
+  }
+  const phone = sizesOf('narrow');
+  assert.ok(phone.length === 2 || phone.length === 3, 'two or three pictures for phones');
+  assert.equal(new Set(phone).size, 1, 'Chrome wants them in the same shape');
+  assert.equal(sizesOf('wide').length, 1, 'one picture for computers');
+  assert.ok(bytes < 1e6, `together they are ${bytes} bytes, and 1 MB is the limit`);
+});
+
 test('every game file is saved for offline play', () => {
   const cached = vm.runInNewContext(read('sw.js') + ';FILES', { self: { addEventListener() {} } }),
     notNeeded = [
@@ -344,6 +377,8 @@ test('every game file is saved for offline play', () => {
       'LICENSE-three.txt',
       'fonts/OFL-Baloo2.txt',
       'fonts/OFL-Nunito.txt',
+      // only the install window shows them
+      ...JSON.parse(read('manifest.webmanifest')).screenshots.map((s) => s.src),
     ],
     files = fs
       .readdirSync(web, { recursive: true, withFileTypes: true })
