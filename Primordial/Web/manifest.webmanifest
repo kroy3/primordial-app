@@ -1,3 +1,8 @@
 {"name":"Primordial: Evolution Story","short_name":"Primordial","description":"Guide one family of cells through 4 billion years.","start_url":"./","scope":"./","display":"standalone","background_color":"#04141f","theme_color":"#04141f","categories":["games","education"],
 "shortcuts":[{"name":"Daily challenge","url":"./?daily"}],
+"screenshots":[
+{"src":"screenshots/soup.jpg","sizes":"824x1830","type":"image/jpeg","form_factor":"narrow","label":"In Chapter 1, the cells that can make food glow while the others starve."},
+{"src":"screenshots/lab.jpg","sizes":"824x1830","type":"image/jpeg","form_factor":"narrow","label":"In the lab, you guess whether a phage should burst a bacterium or hide in it."},
+{"src":"screenshots/land.jpg","sizes":"824x1830","type":"image/jpeg","form_factor":"narrow","label":"In Chapter 7, cells in the soil pass a gene to the first plants on land."},
+{"src":"screenshots/merger.jpg","sizes":"1440x900","type":"image/jpeg","form_factor":"wide","label":"In Chapter 5, small cells carry a new gene into giant cells."}],
 "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
