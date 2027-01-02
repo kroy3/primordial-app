@@ -10,7 +10,9 @@ const E = require('../Primordial/Web/js/engine.js'),
   { play, rate } = require('./bots.js');
 const web = path.join(__dirname, '../Primordial/Web'),
   read = (f) => fs.readFileSync(path.join(web, f), 'utf8');
-const { PAPERS, NOTES } = vm.runInNewContext(read('js/content.js') + ';({ PAPERS, NOTES })'),
+const { PAPERS, NOTES, LAB, CASE } = vm.runInNewContext(
+    read('js/content.js') + ';({ PAPERS, NOTES, LAB, CASE })',
+  ),
   notes = Object.keys(NOTES);
 const save = (x = {}) => M.clean(E, J.clean({ best: {}, genes: [], lab: {}, ...x }));
 
@@ -29,6 +31,167 @@ test('old saves get credit once for what they already did, and damaged ones are 
   D.best.land = { stars: 3 };
   assert.equal(M.clean(E, D).credit, 2.5, 'only once');
   assert.equal(save().credit, 0);
+});
+
+// ---------- the save as a file ----------
+const KEY = 'primordial.v2',
+  // a new game, as ui.js makes it
+  blank = () => {
+    const [, code] = read('js/ui.js').match(/const blank = \(\) => (\(\{[\s\S]*?\n {2}\}\));/);
+    return JSON.parse(JSON.stringify(vm.runInNewContext(code, { LESS: { matches: false } })));
+  },
+  open = (file) => M.unpack(E, blank(), KEY, file);
+// somebody who has done nearly everything
+function career() {
+  const D = blank(),
+    marks = Object.fromEntries(E.CH.map((c) => [c.key, 1])),
+    traits = Object.keys(E.TRAITS);
+  E.CH.forEach((c, ch) => {
+    D.best[c.key] = { stars: 3, score: 900 + ch };
+    for (const trait of ['', ...traits]) {
+      const run = {
+          kind: 'win',
+          ch,
+          key: c.key,
+          gene: c.need,
+          trait,
+          run: '1',
+          date: '2027-01-01',
+        },
+        tree = [
+          [-1, 0, -1, 0],
+          [0, 2, 3, 1],
+        ];
+      J.publish(D, PAPERS, { ...run, gens: c.gens, stars: 2, n: 20, k: 9, tree });
+    }
+    for (const [trait, L] of [
+      ['classic', LAB[c.key]],
+      ['dilemma', CASE[c.key]],
+    ]) {
+      const bars = L.chart.bars.map(([n, v]) => [n, v]),
+        from = { title: L.name, after: L.src, bold: 1, bars };
+      J.publish(D, PAPERS, { kind: 'lab', ch, key: c.key, gene: c.need, trait, date: '', ...from });
+    }
+  });
+  PAPERS.issues.forEach((q, ch) =>
+    J.publish(D, PAPERS, { kind: 'issue', id: 'issue' + ch, ch, trait: q.key, ...q, date: '' }),
+  );
+  return JSON.parse(
+    JSON.stringify({
+      ...D,
+      genes: Object.keys(E.GENES),
+      ach: { story: 1 },
+      reach: 7,
+      run: {
+        ch: 2,
+        after: 1,
+        traits: traits.slice(0, 2),
+        ribbon: [0, 1],
+        score: 1400,
+        stars: [3, 2],
+        diff: 'hard',
+        lab: { ch: 1, ok: true, c: 1 },
+        owe: { ok: true },
+      },
+      daily: { date: '2027-01-01', score: 700 },
+      rank: 7,
+      lab: { ...D.lab, found: marks, ok: marks, seen: marks, cs: { soup: { 0: 1, 1: 1 } } },
+      talk: { opening: 1, moves: 2 },
+      author: 'Dr. "Pip" O\'Cell',
+      lastDaily: '2027-01-01',
+      credit: 2.5,
+      hands: { copy: 4 },
+      news: { creds: 1 },
+      set: { ...D.set, music: 0.35, diff: 'hard' },
+    }),
+  );
+}
+
+test('a save comes back from a file as it was, and nothing in it is forgotten', () => {
+  const D = career(),
+    back = open(M.pack(KEY, D));
+  assert.ok(D.publications.length > 90);
+  assert.deepEqual(back, D);
+  // a field that is new in blank() and has no value yet needs a line in example() in meta.js
+  assert.deepEqual(Object.keys(back).sort(), Object.keys(blank()).sort());
+});
+
+test('a file from an older version has all that is in it, and the start fills in the rest', () => {
+  // what the game saved on December 22, 2026
+  const old = {
+      best: { soup: { stars: 2, score: 640 } },
+      genes: ['tool'],
+      ach: { spark: 1 },
+      reach: 1,
+      run: { ch: 1, traits: ['careful'], ribbon: [0], score: 640, stars: [2], diff: 'normal' },
+      daily: null,
+      looked: 3,
+      coached: true,
+      rank: 1,
+      lab: { found: { soup: 1 }, ok: { soup: 1 }, notes: {}, seen: { soup: 1 } },
+      set: { music: 0.7, sfx: 0.8, muted: false, calm: false, open: false, diff: 'normal' },
+    },
+    { daily, ...rest } = old;
+  const back = open(M.pack(KEY, old));
+  assert.deepEqual(back, rest);
+  assert.equal(M.clean(E, J.clean(back)).credit, 1.5);
+});
+
+test('a wrong or damaged file is no save', () => {
+  const good = M.pack(KEY, career());
+  for (const file of [
+    '',
+    'null',
+    '[]',
+    '"text"',
+    '{"name":"something else"}',
+    '{"primordial.v2":null}',
+    '{"primordial.v2":{}}',
+    '{"primordial.v2":{"set":"loud"}}',
+    '\u0089PNG\r\n',
+    good.slice(0, -1),
+    good.slice(20),
+  ])
+    assert.equal(open(file), null, file.slice(0, 40));
+});
+
+test('a file made by somebody else cannot put code on the page or stop the game', () => {
+  const evil = '"><img src=x onerror=alert(1)>',
+    paths = [],
+    walk = (x, path) => {
+      if (path.length) paths.push(path);
+      if (x && typeof x === 'object') Object.keys(x).forEach((k) => walk(x[k], [...path, k]));
+    },
+    at = (x, path) => path.reduce((o, k) => (o == null ? undefined : o[k]), x),
+    D = career(),
+    kind = (x) => (Array.isArray(x) ? 'list' : typeof x);
+  // one paper of each kind is enough here
+  D.publications = ['win', 'lab', 'issue'].map((k) => D.publications.find((p) => p.kind === k));
+  walk(D, []);
+  assert.ok(paths.length > 150);
+  for (const path of paths)
+    for (const bad of [evil, [evil], { length: evil, any: evil }, null, 7, true]) {
+      const x = structuredClone(D);
+      at(x, path.slice(0, -1))[path.at(-1)] = bad;
+      const got = open(M.pack(KEY, x));
+      if (!got) continue;
+      assert.ok(!/[<>]/.test(JSON.stringify(got)), path.join('.'));
+      const v = at(got, path);
+      // taken over only if it is of the same kind. In a list, the next one may have moved up.
+      if (v !== undefined) assert.equal(kind(v), kind(at(D, path)), path.join('.'));
+    }
+  // names and numbers that would stop the game later on
+  const or = (part) => open(M.pack(KEY, { ...D, ...part }));
+  assert.equal(or({ run: { ...D.run, ch: 8 } }).run, undefined);
+  assert.equal(or({ run: { ...D.run, diff: 'constructor' } }).run, undefined);
+  assert.deepEqual(or({ genes: ['tool', 'constructor'] }).genes, ['tool']);
+  assert.equal(or({ best: { soup: { stars: 4, score: 1 } } }).best.soup.stars, undefined);
+  assert.equal(or({ set: { ...D.set, music: 1e300, diff: 'x' } }).set.music, undefined);
+  assert.equal(
+    open(M.pack(KEY, D).replace('"looked":0', '"looked":1e999')).looked,
+    undefined,
+    'JSON can hold a number that is too big',
+  );
 });
 
 test('the rank follows the impact factor and is never lost', () => {
