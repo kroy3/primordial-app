@@ -1816,6 +1816,9 @@ h3,
   color: #4d6779;
   font-weight: 700;
 }
+.set small.wrong {
+  color: #a03434;
+}
 .seg {
   display: flex;
   gap: 6px;

@@ -56,19 +56,27 @@
       diff: 'easy', // new players start gently. Settings and the title screen offer more
     },
   });
-  let D = blank();
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.set) {
-      const b = blank();
-      D = Object.assign(b, s, {
-        set: Object.assign(b.set, s.set),
-        lab: Object.assign(b.lab, s.lab),
+  // Every save goes through this, from this browser or from a file: what older versions didn't have is filled in, and
+  // what is damaged is repaired.
+  function revive(s) {
+    const d = blank();
+    if (s && s.set)
+      Object.assign(d, s, {
+        set: Object.assign(d.set, s.set),
+        lab: Object.assign(d.lab, s.lab),
       });
-    }
+    JOURNAL.clean(d);
+    META.clean(ENG, d);
+    if (d.rank && !AGENT.RANKS[d.rank - 1]) d.rank = 0;
+    // a rank earned before this version, or before the journal, is simply there
+    d.place = META.place(META.impact(ENG, d, Object.keys(NOTES)), d.place);
+    return d;
+  }
+  let stored = null;
+  try {
+    stored = JSON.parse(localStorage.getItem(KEY));
   } catch (e) {}
-  JOURNAL.clean(D);
-  META.clean(ENG, D);
+  let D = revive(stored);
   let warnedAboutSaving = false;
   const save = () => {
     try {
@@ -83,9 +91,6 @@
       );
     }
   };
-
-  // a rank earned before this version, or before the journal, is simply there
-  D.place = META.place(META.impact(ENG, D, Object.keys(NOTES)), D.place);
 
   let S = null,
     ci = 0,
@@ -107,6 +112,14 @@
     W.calm(still());
     MOVE.calm(still());
     document.body.classList.toggle('calm', still());
+  }
+  // the sound and the movement, as the settings say
+  function tune() {
+    SND.setVol('music', D.set.music);
+    SND.setVol('sfx', D.set.sfx);
+    SND.setMuted(D.set.muted);
+    drawMute();
+    settle();
   }
   function haptic(k) {
     if (!D.set.buzz) return;
@@ -3251,14 +3264,14 @@
       im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     });
   }
-  function download(f) {
+  function download(f, said = 'Picture saved') {
     const a = document.createElement('a'),
       u = URL.createObjectURL(f);
     a.href = u;
     a.download = f.name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(u), 4000);
-    toast(iconSVG('check', 24, '#59d99a'), 'Picture saved', 'Look in your downloads.');
+    toast(iconSVG('check', 24, '#59d99a'), said, 'Look in your downloads.');
   }
   const canSend = () =>
     !!navigator.canShare &&
@@ -3372,6 +3385,41 @@
       // this browser can't save the game, for example in a private window
     }
   }
+  // Progress as a file: a copy to keep, or to take to another device.
+  function saveFile() {
+    const name = `primordial-progress-${today()}.json`;
+    download(
+      new File([META.pack(KEY, D)], name, { type: 'application/json' }),
+      'Progress saved to a file',
+    );
+  }
+  async function loadFile(f, back) {
+    const told = $('filed'),
+      small = f.size < 1e6, // the biggest save there can be is under 200 KB
+      s = small && META.unpack(ENG, blank(), KEY, await f.text().catch(() => ''));
+    if (!told.isConnected) return; // the player has closed the settings
+    if (!s) {
+      told.textContent =
+        "This file doesn't work. It is damaged, or not from this game. Nothing has changed.";
+      told.classList.add('wrong');
+      return;
+    }
+    const d = revive(s),
+      sum = (x) =>
+        `${META.LADDER[x.place].name}, ${plural(x.publications.length, 'paper')}, ${plural(CH.filter((c) => x.best[c.key]).length, 'chapter')} won`;
+    show(
+      `<h2>Replace your progress?</h2><p>The file takes the place of everything you have on this device: ranks, papers, notebook, saved story and settings.</p><div class="fact"><h3>In the file</h3>${sum(d)}</div><div class="fact"><h3>On this device</h3>${sum(D)}</div><button class="ok" id="go">Load the file</button><button class="quiet" id="no">Keep what I have</button>`,
+      { wide: true, close: () => settings(back) },
+    );
+    on('no', () => settings(back));
+    on('go', () => {
+      D = d;
+      save();
+      tune();
+      title();
+      toast(iconSVG('check', 24, '#59d99a'), 'Progress loaded', 'Carry on where you left off.');
+    });
+  }
   function settings(back) {
     const s = D.set;
     show(
@@ -3381,7 +3429,12 @@
     (k) =>
       `<button data-d="${k}" class="${s.diff === k ? 'sel' : ''}" aria-pressed="${s.diff === k}">${DIFF[k].name}</button>`,
   ).join('')}</div></div>
-  <div class="set" id="keep" tabindex="-1" hidden><span>Play offline<small id="kept" role="status"></small></span><button id="kall"></button></div>
+  <div class="set" id="keep" tabindex="-1" hidden><span>Play offline<small id="kept" role="status"></small></span><button id="kall"></button></div>${
+    inApp
+      ? ''
+      : `
+  <div class="set" style="display:block">Your progress as a file<small id="filed" role="status">Keep a copy, or take it to another device</small><div class="seg"><button id="fs">Save to a file</button><button id="fl">Load a file</button></div><input type="file" id="ff" accept=".json,application/json" tabindex="-1" hidden></div>`
+  }
   <button class="quiet" id="wipe">Erase my progress</button><p class="sub">Progress is stored only on this device. Nothing is sent anywhere.</p>${inApp ? '' : '<button class="quiet" id="jn">Help build this game</button>'}`,
       { wide: true, close: back || (() => {}) },
     );
@@ -3435,6 +3488,14 @@
         }),
     );
     on('jn', () => joinIn(() => settings(back)));
+    on('fs', saveFile);
+    on('fl', () => $('ff').click());
+    if (!inApp)
+      $('ff').onchange = (e) => {
+        const [f] = e.target.files;
+        e.target.value = ''; // so the same file can be chosen again
+        if (f) loadFile(f, back);
+      };
     let sure = 0;
     const wipe = $('wipe'),
       calm = wipe.textContent;
@@ -3726,11 +3787,7 @@
     document.addEventListener(ev, () => setTimeout(W.resize, 120)),
   );
 
-  SND.setVol('music', D.set.music);
-  SND.setVol('sfx', D.set.sfx);
-  SND.setMuted(D.set.muted);
-  drawMute();
-  settle();
+  tune();
   LESS.addEventListener && LESS.addEventListener('change', settle);
   if (!W.webgl)
     show(

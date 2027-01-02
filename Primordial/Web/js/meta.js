@@ -36,6 +36,97 @@
     return D;
   }
 
+  // ---------- the save as a file ----------
+  // A file can come from anybody, and the page shows what is in it. So only what looks like the example gets through:
+  // the same names, with the same kind of value. In the example, a function decides by itself, a list has one entry
+  // for all, and an empty map stands for numbers under any name, such as { soup: 1 }.
+  function like(example, x) {
+    if (typeof example === 'function') return example(x) ? x : undefined;
+    if (Array.isArray(example)) {
+      if (!Array.isArray(x)) return undefined;
+      if (example.length > 1) return example.map((e, i) => like(e, x[i]));
+      const l = x.slice(0, 500); // far more than any real list
+      return l.map((v) => like(example[0], v)).filter((v) => v !== undefined);
+    }
+    if (typeof example === 'object') {
+      if (!x || typeof x !== 'object' || Array.isArray(x)) return undefined;
+      const names = Object.keys(example),
+        any = !names.length || names[0] === 'any',
+        out = {};
+      for (const k of any ? Object.keys(x) : names) {
+        const v = like(any ? example.any || 0 : example[k], x[k]);
+        if (v !== undefined) out[k] = v;
+      }
+      return out;
+    }
+    if (typeof x !== typeof example) return undefined;
+    if (typeof x === 'number') return Number.isFinite(x) ? x : undefined; // JSON can say 1e999
+    return typeof x === 'string' ? x.replace(/[\u0000-\u001f\u007f<>]/g, '') : x;
+  }
+  // A new game, and what it doesn't have yet.
+  function example(ENG, fresh) {
+    const upTo = (n) => (x) => Number.isInteger(x) && x >= 0 && x <= n,
+      part = (x) => typeof x === 'number' && x >= 0 && x <= 1,
+      one = (of) => (x) => Object.keys(of).includes(x),
+      ch = upTo(ENG.CH.length - 1),
+      diff = one(ENG.DIFF);
+    return {
+      ...fresh,
+      best: { any: { stars: upTo(3), score: 0 } },
+      genes: [one(ENG.GENES)],
+      run: {
+        ch,
+        after: ch,
+        traits: [one(ENG.TRAITS)],
+        ribbon: [ch],
+        score: 0,
+        stars: [upTo(3)],
+        diff,
+        lab: { ch, ok: false, c: 0 },
+        owe: { ok: false },
+      },
+      daily: { date: '', score: 0 },
+      lab: { ...fresh.lab, cs: { any: {} } },
+      publications: [
+        {
+          id: '',
+          kind: '',
+          ch,
+          gene: one(ENG.GENES),
+          trait: (x) => typeof x === 'string' && /^[a-z]*$/i.test(x),
+          title: '',
+          date: '',
+          citations: 0,
+          // what the cover shows
+          n: 0,
+          k: 0,
+          gens: 0,
+          stars: 0,
+          tree: [[0]],
+          bars: [['', 0]],
+          after: '',
+          note: '',
+          bold: 0,
+        },
+      ],
+      credit: 0,
+      set: { ...fresh.set, music: part, sfx: part, diff },
+    };
+  }
+  const pack = (name, D) => JSON.stringify({ [name]: D });
+  // The save in a file, or null if the file is damaged or something else. What is missing in it, for example because
+  // it is from an older version, is filled in by the same steps as at every start of the game.
+  function unpack(ENG, fresh, name, file) {
+    try {
+      const s = like(example(ENG, fresh), JSON.parse(file)[name]);
+      if (!s || !s.set) return null;
+      if (s.run && !(ENG.CH[s.run.ch] && s.run.diff)) delete s.run;
+      return s;
+    } catch (e) {
+      return null;
+    }
+  }
+
   // ---------- impact factor and rank ----------
   // How much of the field guide is filled: genes met, phage discoveries, field notes. 0 to 1.
   function guide(ENG, D, notes) {
@@ -156,6 +247,8 @@
     LADDER,
     ISSUES,
     clean,
+    pack,
+    unpack,
     guide,
     impact,
     place,
